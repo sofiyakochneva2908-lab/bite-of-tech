@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Bite of Tech — iPhone 13–17</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <h1>Bite of Tech</h1>
+        <p>Официальный дилер Apple</p>
+    </div>
+    <div class="contacts">
+        <div class="phone">
+            <i class="fas fa-phone-alt"></i> +7 999 876 54 32
+            <span class="work-time">(с 9:00 до 20:00)</span>
+        </div>
+        <div class="email">
+            <i class="fas fa-envelope"></i> biteoftech@gmail.com
+        </div>
+    </div>
+    <button class="cart-btn" id="openCartBtn">
+        <i class="fas fa-shopping-cart"></i>
+        Корзина (<span id="cartCount">0</span>)
+    </button>
+</header>
+
+<main>
+    <section class="promo">
+        <p>🔥 iPhone 17 Pro Max — последние экземпляры по старой цене. Успейте!</p>
+        <button onclick="addToCart(15)">Купить со скидкой</button>
+    </section>
+
+    <h2 class="catalog-title">Каталог</h2>
+    <div class="products" id="productsList"></div>
+</main>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">iPhone</h3>
+            <button onclick="closeModal()">✖</button>
+        </div>
+        <div class="modal-tabs">
+            <button id="tabSpecsBtn" class="active-tab" onclick="showTab('specs')">Характеристики</button>
+            <button id="tabReviewsBtn" onclick="showTab('reviews')">Отзывы</button>
+        </div>
+        <div id="modalSpecs" class="tab-panel"></div>
+        <div id="modalReviews" class="tab-panel" style="display:none;"></div>
+        <button class="add-to-cart-modal" id="modalAddBtn">Добавить в корзину</button>
+    </div>
+</div>
+
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h3>Корзина</h3>
+        <button onclick="closeCart()">✖</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="coupon">
+        <input type="text" id="couponInput" placeholder="Введите промокод">
+        <button onclick="applyCoupon()">Применить</button>
+    </div>
+    <div class="coupon-hint">✨ Промокод <strong>IWantIphone</strong> — скидка 15%</div>
+    <div class="cart-totals">
+        <div>Подытог: <span id="subtotal">0</span> ₽</div>
+        <div>Доставка: 300 ₽</div>
+        <div id="discountRow" style="display:none;">Скидка: -<span id="discountAmount">0</span> ₽</div>
+        <div class="total">Итого: <span id="totalPrice">0</span> ₽</div>
+    </div>
+    <div class="cart-buttons">
+        <button onclick="clearCart()">Очистить</button>
+        <button onclick="checkout()">Оформить заказ</button>
+    </div>
+    <p class="delivery-note">Варианты доставки будут обновлены при оформлении</p>
+</div>
+<div id="overlay" class="overlay" onclick="closeCart()"></div>
+
+<footer>© 2026 Bite of Tech — только оригинальная техника Apple</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
